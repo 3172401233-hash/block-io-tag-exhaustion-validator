@@ -1,0 +1,73 @@
+{
+  "name": "example-tag-fence-and-reserved-pool",
+  "description": "Small deterministic scenario with one timeout requeue, stale completion, flush and metadata",
+  "seed": 79728,
+  "measurementStartMs": 0,
+  "measurementEndMs": 500,
+  "devices": [
+    {
+      "deviceId": "nvme0n1",
+      "queueCount": 1,
+      "tagsPerQueue": 6,
+      "reservedTagsPerQueue": 2,
+      "arrivalRatePerSecond": 0,
+      "faultProbability": 0
+    },
+    {
+      "deviceId": "nvme1n1",
+      "queueCount": 1,
+      "tagsPerQueue": 8,
+      "reservedTagsPerQueue": 1,
+      "arrivalRatePerSecond": 0,
+      "faultProbability": 0
+    }
+  ],
+  "arrivals": [
+    {
+      "requestId": "normal-timeout-1",
+      "atMs": 0,
+      "deviceId": "nvme0n1",
+      "queueId": 0,
+      "requestClass": "normal",
+      "sector": 0,
+      "bytes": 4096,
+      "deadlineMs": 300,
+      "serviceMs": 20,
+      "timeoutAfterMs": 10,
+      "lateDelayMs": 80
+    },
+    {
+      "requestId": "flush-1",
+      "atMs": 5,
+      "deviceId": "nvme0n1",
+      "queueId": 0,
+      "requestClass": "flush",
+      "sector": 100000,
+      "bytes": 512,
+      "deadlineMs": 80,
+      "serviceMs": 2
+    },
+    {
+      "requestId": "metadata-1",
+      "atMs": 10,
+      "deviceId": "nvme0n1",
+      "queueId": 0,
+      "requestClass": "metadata",
+      "sector": 200000,
+      "bytes": 4096,
+      "deadlineMs": 90,
+      "serviceMs": 3
+    },
+    {
+      "requestId": "aux-normal-1",
+      "atMs": 0,
+      "deviceId": "nvme1n1",
+      "queueId": 0,
+      "requestClass": "normal",
+      "sector": 500000,
+      "bytes": 4096,
+      "deadlineMs": 200,
+      "serviceMs": 5
+    }
+  ]
+}
